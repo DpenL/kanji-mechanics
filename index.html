@@ -43,6 +43,8 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
+/* Components set display (grid, flex), which would override the hidden attribute without this. */
+[hidden] { display: none !important; }
 body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.55; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
 a { color: var(--accent); text-decoration: none; }
@@ -395,7 +397,7 @@ function vDeck(k) {
     <div class="grid" id="grid">${items.map(cardTile).join('')}</div>${extra}`;
 }
 function wireFilters() {
-  const btns = document.querySelectorAll('.fbtn');
+  const btns = document.querySelectorAll('.fbtn[data-v]');
   btns.forEach(b => b.addEventListener('click', () => {
     btns.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
     const v = b.dataset.v;
@@ -719,7 +721,7 @@ function route() {
   qEl.value = '';
   mainEl.innerHTML = html;
   renderNav(navKey);
-  if (document.querySelector('.fbtn')) wireFilters();
+  if (document.querySelector('.fbtn[data-v]')) wireFilters();
   wireMap(); wireHome(); wireCopy(); wireWorkbench();
   document.querySelectorAll('[data-wb]').forEach(b => b.addEventListener('click', () => { store.set('kmw-pre', b.dataset.wb); location.hash = 'workbench'; }));
   const sd = document.getElementById('show-drafts'); if (sd) sd.addEventListener('click', () => { setDrafts(true); route(); });
